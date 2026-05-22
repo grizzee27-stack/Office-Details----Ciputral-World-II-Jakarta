@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DBS Bank Tower — Investment Fact Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0f12;
+    --surface: #161820;
+    --surface-2: #1d1f28;
+    --border: #2a2d3a;
+    --border-light: #33374a;
+    --text: #dde1f0;
+    --text-muted: #6b7194;
+    --text-dim: #9499b8;
+    --gold: #f0c060;
+    --gold-dim: #a07a30;
+    --gold-soft: rgba(240,192,96,0.08);
+    --green: #4adf8a;
+    --green-dim: #1e5e3a;
+    --blue: #60a8f0;
+    --blue-dim: #1e3e6a;
+    --purple: #b060f0;
+    --red: #f06060;
+    --red-dim: #5e2020;
+    --orange: #f0a040;
+    --orange-dim: #5e3a10;
+    --teal: #40d0c0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .wrapper { max-width: 980px; margin: 0 auto; padding: 48px 40px 80px; }
+
+  /* HEADER */
+  .doc-header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 48px; }
+  .badge-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+  .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5px; letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 3px 9px;
+    display: inline-block;
+  }
+  .badge-gold { color: var(--gold); background: rgba(240,192,96,0.1); border: 1px solid rgba(240,192,96,0.25); }
+  .badge-green { color: var(--green); background: rgba(74,223,138,0.08); border: 1px solid rgba(74,223,138,0.2); }
+  .badge-blue { color: var(--blue); background: rgba(96,168,240,0.08); border: 1px solid rgba(96,168,240,0.2); }
+  .badge-red { color: var(--red); background: rgba(240,96,96,0.08); border: 1px solid rgba(240,96,96,0.2); }
+  .badge-orange { color: var(--orange); background: rgba(240,160,64,0.08); border: 1px solid rgba(240,160,64,0.2); }
+  h1.doc-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 30px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.1;
+    margin-bottom: 6px;
+    background: linear-gradient(135deg, #f0c060, #f0e0a0, #d0a040);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .doc-subtitle { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; color: var(--text-muted); margin-bottom: 14px; }
+  .meta-row {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    color: var(--text-muted); letter-spacing: 0.05em;
+    display: flex; gap: 20px; flex-wrap: wrap;
+  }
+  .meta-row span { color: var(--blue); }
+
+  /* SECTION */
+  .section { margin-bottom: 48px; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 8.5px;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700;
+    color: var(--text); border-bottom: 1px solid var(--border);
+    padding-bottom: 10px; margin-bottom: 18px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .icon-box {
+    width: 22px; height: 22px; background: var(--surface-2);
+    border: 1px solid var(--border-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; flex-shrink: 0;
+  }
+
+  /* BUILDING SPECS GRID */
+  .specs-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: var(--border); border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .spec-cell {
+    background: var(--surface); padding: 14px 16px;
+  }
+  .spec-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 8px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 4px;
+  }
+  .spec-val {
+    font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+    color: var(--text); line-height: 1.3;
+  }
+  .spec-val.gold { color: var(--gold); }
+  .spec-val.green { color: var(--green); }
+  .spec-val.blue { color: var(--blue); }
+  .spec-val.red { color: var(--red); }
+  .spec-val.orange { color: var(--orange); }
+  .spec-note { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+  /* COMPLEX LAYOUT */
+  .complex-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .complex-block {
+    background: var(--surface); border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .complex-block::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; }
+  .complex-block.gold::before { background: var(--gold); }
+  .complex-block.blue::before { background: var(--blue); }
+  .complex-block.green::before { background: var(--green); }
+  .complex-block.purple::before { background: var(--purple); }
+  .complex-header {
+    padding: 12px 16px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .complex-tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 8px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+  }
+  .complex-tag.gold { color: var(--gold); }
+  .complex-tag.blue { color: var(--blue); }
+  .complex-tag.green { color: var(--green); }
+  .complex-tag.purple { color: var(--purple); }
+  .complex-name {
+    font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; color: var(--text);
+  }
+  .complex-body { padding: 14px 16px; }
+  .complex-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 5px 0; border-bottom: 1px solid rgba(42,45,58,0.5);
+    font-size: 12px; color: var(--text-dim);
+  }
+  .complex-item:last-child { border-bottom: none; }
+  .complex-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .dot-gold { background: var(--gold); }
+  .dot-blue { background: var(--blue); }
+  .dot-green { background: var(--green); }
+  .dot-purple { background: var(--purple); }
+  .complex-item strong { color: var(--text); font-weight: 600; }
+
+  /* CONNECTIVITY ROW */
+  .conn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .conn-pill {
+    background: var(--surface-2); border: 1px solid var(--border-light);
+    padding: 7px 14px; font-size: 12px; color: var(--text-dim);
+    display: flex; align-items: center; gap: 7px;
+  }
+  .conn-pill .dist {
+    font-family: 'JetBrains Mono', monospace; font-size: 9px;
+    color: var(--text-muted); letter-spacing: 0.04em;
+  }
+  .conn-pill.mrt { border-color: var(--green-dim); background: rgba(74,223,138,0.05); color: var(--green); }
+  .conn-pill.mrt .dist { color: rgba(74,223,138,0.6); }
+  .conn-pill.bus { border-color: var(--blue-dim); background: rgba(96,168,240,0.05); color: var(--blue); }
+  .conn-pill.bus .dist { color: rgba(96,168,240,0.6); }
+
+  /* DD QUESTIONS */
+  .dd-grid { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); }
+  .dd-row {
+    display: grid; grid-template-columns: 52px 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+  .dd-row:last-child { border-bottom: none; }
+  .dd-q {
+    background: var(--surface-2); padding: 16px 14px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    font-weight: 500; color: var(--gold); letter-spacing: 0.05em;
+    border-right: 1px solid var(--border);
+    display: flex; align-items: flex-start; justify-content: center;
+    padding-top: 18px;
+  }
+  .dd-content { padding: 14px 18px; }
+  .dd-title {
+    font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+    color: var(--text); margin-bottom: 6px;
+  }
+  .dd-body { font-size: 12.5px; color: var(--text-dim); line-height: 1.65; }
+  .dd-body strong { color: var(--text); }
+  .dd-body .hi { color: var(--gold); }
+  .dd-body .gr { color: var(--green); }
+  .dd-body .bl { color: var(--blue); }
+
+  /* SC BREAKDOWN */
+  .sc-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 10px 0; }
+  .sc-table td { padding: 6px 0; border-bottom: 1px solid rgba(42,45,58,0.6); color: var(--text-dim); }
+  .sc-table td:last-child { text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+  .sc-table tr:last-child td { border-bottom: none; color: var(--text); font-weight: 600; }
+  .sc-table .total td { color: var(--gold); }
+
+  /* OVERTIME WARNING */
+  .overtime-box {
+    background: rgba(240,160,64,0.06); border: 1px solid rgba(240,160,64,0.25);
+    border-left: 3px solid var(--orange);
+    padding: 12px 16px; margin-top: 10px;
+  }
+  .overtime-header {
+    font-family: 'JetBrains Mono', monospace; font-size: 8.5px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 6px; display: flex; align-items: center; gap: 7px;
+  }
+  .overtime-body { font-size: 12px; color: var(--text-dim); line-height: 1.6; }
+  .overtime-body strong { color: var(--orange); }
+
+  /* FINANCIAL TABLE */
+  .fin-summary {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 1px; background: var(--border); border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .fin-cell {
+    background: var(--surface); padding: 16px 14px; text-align: center;
+  }
+  .fin-cell.accent { background: rgba(240,192,96,0.06); }
+  .fin-cell.positive { background: rgba(74,223,138,0.05); }
+  .fin-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 8px;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .fin-val {
+    font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 800; color: var(--text);
+  }
+  .fin-val.gold { color: var(--gold); }
+  .fin-val.green { color: var(--green); }
+  .fin-val.blue { color: var(--blue); }
+  .fin-sub { font-size: 10px; color: var(--text-muted); margin-top: 3px; }
+
+  .fin-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .fin-block { background: var(--surface); border: 1px solid var(--border); padding: 16px; }
+  .fin-block-title {
+    font-family: 'JetBrains Mono', monospace; font-size: 8.5px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);
+    margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px;
+  }
+  .fin-line {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 4px 0; border-bottom: 1px solid rgba(42,45,58,0.4);
+    font-size: 12px;
+  }
+  .fin-line:last-child { border-bottom: none; font-weight: 600; color: var(--text); }
+  .fin-line .lbl { color: var(--text-muted); }
+  .fin-line .val { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-dim); }
+  .fin-line.total .val { color: var(--gold); }
+  .fin-line.noi .val { color: var(--green); }
+
+  /* VERDICT */
+  .verdict-box {
+    background: rgba(74,223,138,0.06); border: 1px solid rgba(74,223,138,0.25);
+    border-left: 3px solid var(--green);
+    padding: 14px 18px; display: flex; gap: 16px; align-items: flex-start;
+  }
+  .verdict-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 8px;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--green);
+    margin-bottom: 4px;
+  }
+  .verdict-title {
+    font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--text);
+    margin-bottom: 6px;
+  }
+  .verdict-body { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+
+  /* FLAG BOXES */
+  .flags { display: flex; flex-direction: column; gap: 10px; }
+  .flag-box {
+    border-left: 3px solid;
+    padding: 12px 16px;
+  }
+  .flag-box.warn { border-color: var(--orange); background: rgba(240,160,64,0.05); }
+  .flag-box.info { border-color: var(--blue); background: rgba(96,168,240,0.05); }
+  .flag-box.ok { border-color: var(--green); background: rgba(74,223,138,0.05); }
+  .flag-title {
+    font-family: 'JetBrains Mono', monospace; font-size: 8.5px;
+    letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 4px;
+  }
+  .flag-box.warn .flag-title { color: var(--orange); }
+  .flag-box.info .flag-title { color: var(--blue); }
+  .flag-box.ok .flag-title { color: var(--green); }
+  .flag-body { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+  /* RETAIL PILLS */
+  .retail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+  .retail-card {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 12px 14px;
+  }
+  .retail-category {
+    font-family: 'JetBrains Mono', monospace; font-size: 7.5px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px;
+  }
+  .retail-name { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .retail-note { font-size: 11px; color: var(--text-muted); }
+
+  /* ASSUMPTIONS */
+  .assumptions {
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 16px 20px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+    color: var(--text-muted); line-height: 1.8;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px;
+  }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+    font-size: 11px; color: var(--text-muted); line-height: 1.7;
+    font-style: italic;
+  }
+
+  @media (max-width: 680px) {
+    .wrapper { padding: 28px 18px 60px; }
+    .specs-grid { grid-template-columns: repeat(2, 1fr); }
+    .complex-wrap { grid-template-columns: 1fr; }
+    .fin-summary { grid-template-columns: repeat(3, 1fr); }
+    .fin-detail { grid-template-columns: 1fr; }
+    .retail-grid { grid-template-columns: repeat(2, 1fr); }
+    .assumptions { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="doc-header">
+    <div class="badge-row">
+      <span class="badge badge-gold">Investment Fact Sheet</span>
+      <span class="badge badge-green">Grade A · Greenship Platinum</span>
+      <span class="badge badge-blue">Jl. Satrio / Kuningan</span>
+      <span class="badge badge-blue">PT PMA Eligible · SHMSRS</span>
+      <span class="badge badge-gold">Kunci Realty · May 2026</span>
+    </div>
+    <h1 class="doc-title">DBS Bank Tower</h1>
+    <p class="doc-subtitle">Ciputra World 1 Jakarta — Jl. Prof. Dr. Satrio Kav. 3-5, Setiabudi, Jakarta Selatan</p>
+    <div class="meta-row">
+      <div>Developer: <span>PT Ciputra Property (Ciputra Group)</span></div>
+      <div>Year Operational: <span>April 2013</span></div>
+      <div>Corridor: <span>Jl. Satrio / Kuningan</span></div>
+      <div>Postal Code: <span>12940</span></div>
+    </div>
+  </div>
+
+  <!-- ══ BUILDING SPECIFICATIONS ══ -->
+  <div class="section">
+    <div class="section-label">Section 01</div>
+    <h2 class="section-title"><span class="icon-box">⬡</span> Building Specifications</h2>
+    <div class="specs-grid">
+      <div class="spec-cell">
+        <div class="spec-label">Building Grade</div>
+        <div class="spec-val gold">Grade A</div>
+        <div class="spec-note">Greenship Platinum (GBCI)</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Total Floors</div>
+        <div class="spec-val">40 Floors</div>
+        <div class="spec-note">33 office floors effective</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Total GFA / NLA</div>
+        <div class="spec-val">73,000 m²</div>
+        <div class="spec-note">Leasable area (Ciputra official)</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Typical Floor Plate</div>
+        <div class="spec-val gold">~2,000 m²</div>
+        <div class="spec-note">Column-free design</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Ceiling Height</div>
+        <div class="spec-val">2.75 m</div>
+        <div class="spec-note">Floor-to-ceiling</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Lifts</div>
+        <div class="spec-val">18 Units</div>
+        <div class="spec-note">Low / Mid / High + service + exec</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Total Parking</div>
+        <div class="spec-val">1,250 Lots</div>
+        <div class="spec-note">Shared complex; dedicated per deed</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Building Occupancy</div>
+        <div class="spec-val green">~90%</div>
+        <div class="spec-note">Indicative market data</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Certificate Type</div>
+        <div class="spec-val green">SHMSRS</div>
+        <div class="spec-note">Strata title — PT PMA eligible ✓</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Land Title (Underlying)</div>
+        <div class="spec-val blue">HGB</div>
+        <div class="spec-note">Held by Ciputra Group</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">HGB Est. Remaining</div>
+        <div class="spec-val orange">~14–17 yrs</div>
+        <div class="spec-note">Verify issuance date from seller</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Year Operational</div>
+        <div class="spec-val">2013</div>
+        <div class="spec-note">Building age: 12 years</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ COMPLEX & COMMERCIAL CONNECTIVITY ══ -->
+  <div class="section">
+    <div class="section-label">Section 02</div>
+    <h2 class="section-title"><span class="icon-box">⬡</span> Complex &amp; Commercial Connectivity</h2>
+    <div class="complex-wrap">
+      <div class="complex-block gold">
+        <div class="complex-header">
+          <span class="complex-tag gold">CW1 · Direct Physical Access</span>
+        </div>
+        <div class="complex-body">
+          <div class="complex-item">
+            <div class="complex-dot dot-gold"></div>
+            <div><strong>Lotte Mall</strong> (formerly Lotte Shopping Avenue) — podium retail, direct lobby access. 140,000 sqm of premium retail &amp; F&amp;B.</div>
+          </div>
+          <div class="complex-item">
+            <div class="complex-dot dot-gold"></div>
+            <div><strong>Raffles Hotel Jakarta</strong> — 5-star, 200 keys. Direct podium connection to office tower.</div>
+          </div>
+          <div class="complex-item">
+            <div class="complex-dot dot-gold"></div>
+            <div><strong>Raffles Residences Jakarta</strong> — 80 ultra-premium units, same podium.</div>
+          </div>
+          <div class="complex-item">
+            <div class="complex-dot dot-gold"></div>
+            <div><strong>Ascott Kuningan</strong> (Somerset Grand Citra) — serviced apartment, connected via podium.</div>
+          </div>
+          <div class="complex-item">
+            <div class="complex-dot dot-gold"></div>
+            <div><strong>Ciputra Artpreneur Center</strong> — 1,157-seat international theatre, gallery &amp; museum (Hendra Gunawan collection).</div>
+          </div>
+        </div>
+      </div>
+      <div class="complex-block blue">
+        <div class="complex-header">
+          <span class="complex-tag blue">CW2 · Adjacent Integrated Block (same Jl. Satrio master)</span>
+        </div>
+        <div class="complex-body">
+          <div class="complex-item">
+            <div class="complex-dot dot-blue"></div>
+            <div><strong>Tokopedia Tower</strong> — Grade A office, Indonesia's top-tier anchor tenant. Complementary to DBS.</div>
+          </div>
+          <div class="complex-item">
+            <div class="complex-dot dot-blue"></div>
+            <div><strong>W Hotels Jakarta</strong> — luxury lifestyle hotel, F&amp;B destination for the block.</div>
+          </div>
+          <div class="complex-item">
+            <div class="complex-dot dot-blue"></div>
+            <div><strong>The Newton 1 &amp; Newton 2</strong> — high-density residential towers (1,000+ units). Built-in captive tenant workforce.</div>
+          </div>
+          <div class="complex-item">
+            <div class="complex-dot dot-blue"></div>
+            <div><strong>The Orchard Satrio</strong> — premium condominium, mixed F&amp;B podium.</div>
+          </div>
+          <div class="complex-item">
+            <div class="complex-dot dot-blue"></div>
+            <div><strong>Fraser Suites + Ascott Sudirman</strong> — serviced apartments (192 units). International corporate workforce.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Surrounding Retail Selling Points -->
+    <div class="section-label" style="margin-top:20px; margin-bottom:10px;">Retail &amp; Lifestyle Selling Points — Within &amp; Around Complex</div>
+    <div class="retail-grid">
+      <div class="retail-card">
+        <div class="retail-category">F&amp;B · In-Building</div>
+        <div class="retail-name">Food Court</div>
+        <div class="retail-note">Multi-tenant; accessible from lobby</div>
+      </div>
+      <div class="retail-card">
+        <div class="retail-category">F&amp;B · Complex</div>
+        <div class="retail-name">Kopitagram</div>
+        <div class="retail-note">Ground-level; part of complex F&amp;B line-up</div>
+      </div>
+      <div class="retail-card">
+        <div class="retail-category">Sports · Complex</div>
+        <div class="retail-name">Padel Pro</div>
+        <div class="retail-note">Premium padel facility; lifestyle amenity for tenants</div>
+      </div>
+      <div class="retail-card">
+        <div class="retail-category">Retail · Podium</div>
+        <div class="retail-name">Lotte Mall</div>
+        <div class="retail-note">Direct access; premium fashion &amp; dining</div>
+      </div>
+      <div class="retail-card">
+        <div class="retail-category">Banking · Lobby</div>
+        <div class="retail-name">DBS Bank Branch</div>
+        <div class="retail-note">Lobby floor; ATM + full banking services</div>
+      </div>
+      <div class="retail-card">
+        <div class="retail-category">Culture · In-Complex</div>
+        <div class="retail-name">Ciputra Artpreneur</div>
+        <div class="retail-note">Theatre &amp; museum; destination for corporate events</div>
+      </div>
+    </div>
+
+    <!-- Surrounding Commercial -->
+    <div class="section-label" style="margin-bottom:10px;">Surrounding Commercial (Walking Distance)</div>
+    <div class="conn-row">
+      <div class="conn-pill"><strong>ITC Kuningan</strong><span class="dist">~270m · 4 min walk</span></div>
+      <div class="conn-pill"><strong>Mega Kuningan Complex</strong><span class="dist">~307m · 5 min walk</span></div>
+      <div class="conn-pill"><strong>Mall Ambassador</strong><span class="dist">~adjacent · 1–3 min</span></div>
+      <div class="conn-pill"><strong>Kuningan City</strong><span class="dist">~630m · 9 min walk</span></div>
+      <div class="conn-pill"><strong>RS Jakarta</strong><span class="dist">10 min drive</span></div>
+    </div>
+  </div>
+
+  <!-- ══ STREETS & TRANSPORT ══ -->
+  <div class="section">
+    <div class="section-label">Section 03</div>
+    <h2 class="section-title"><span class="icon-box">⬡</span> Streets, Area &amp; Transport Connectivity</h2>
+
+    <div style="background:var(--surface); border:1px solid var(--border); padding:16px 20px; margin-bottom:14px;">
+      <div class="spec-label" style="margin-bottom:8px;">Address &amp; Street Context</div>
+      <div style="font-size:13px; color:var(--text-dim); line-height:1.9;">
+        <strong style="color:var(--text);">Primary address:</strong> Jl. Prof. Dr. Satrio Kav. 3-5 (Karet Kuningan, Kec. Setiabudi, Jakarta Selatan 12940)<br>
+        <strong style="color:var(--text);">Northern boundary:</strong> Jl. Prof. Dr. Satrio (main frontage, direct access, Transjakarta Halte DBS Tower)<br>
+        <strong style="color:var(--text);">Southern boundary:</strong> Jl. Gatot Subroto (major arterial; Transjakarta corridor)<br>
+        <strong style="color:var(--text);">Eastern axis:</strong> Jl. H.R. Rasuna Said (Kuningan corridor begins)<br>
+        <strong style="color:var(--text);">Administrative area:</strong> Mega Kuningan sandwiched between Jl. Gatot Subroto (south) and Jl. Satrio (north) — building sits at this convergence node.<br>
+        <strong style="color:var(--text);">Subdistrict:</strong> Setiabudi, South Jakarta (not Central Jakarta — correct per client brief)
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-bottom:10px;">Public Transport Access</div>
+    <div class="conn-row">
+      <div class="conn-pill mrt">🚇 MRT Bendungan Hilir (Benhil) <span class="dist">~417m · 6–7 min walk (main entrance)</span></div>
+      <div class="conn-pill bus">🚌 Halte DBS Tower (Transjakarta) <span class="dist">Directly fronting Jl. Satrio</span></div>
+      <div class="conn-pill bus">🚌 Halte Gatot Subroto <span class="dist">South side · multiple corridors</span></div>
+    </div>
+    <div style="font-size:11.5px; color:var(--text-muted); margin-top:6px; line-height:1.7;">
+      Note: MRT distance varies by exit point. Main lobby entrance on Jl. Satrio side = ~6–7 min walk to Bendungan Hilir MRT platform. Higher-floor rear exits toward ITC Kuningan side = 10–12 min. Transjakarta lines 6D, 6K, M44, JAC Lotte Shopping Avenue directly serve the building. Ride-hailing drop-off at podium level.
+    </div>
+  </div>
+
+  <!-- ══ 7 DD QUESTIONS ══ -->
+  <div class="section">
+    <div class="section-label">Section 04</div>
+    <h2 class="section-title"><span class="icon-box">⬡</span> 7 Client Due Diligence Questions</h2>
+    <div style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">Based on 1,500 sqm reference unit · IDR 53M/sqm indicative price · IDR 79.5B total purchase</div>
+
+    <div class="dd-grid">
+      <div class="dd-row">
+        <div class="dd-q">Q1</div>
+        <div class="dd-content">
+          <div class="dd-title">Purchase Cost — Full Tax Breakdown</div>
+          <div class="dd-body">
+            <strong>Indicative unit price:</strong> IDR 52.5–55M/sqm (secondary market, 2024–2025 listings). Reference: IDR 53M/sqm × 1,500 sqm = <span class="hi">IDR 79.5B</span>.<br><br>
+            <strong>Buyer's acquisition costs (~7%):</strong><br>
+            — BPHTB: 5% × (IDR 79.5B − IDR 80M exemption) ≈ IDR 3.97B<br>
+            — Notary/PPAT: ~1% ≈ IDR 795M<br>
+            — AJB deed + admin: ~0.5% ≈ IDR 398M<br>
+            <strong>Total add-on: ~IDR 5.16B → Total all-in: ~<span class="hi">IDR 84.7B</span></strong><br><br>
+            <strong>Seller pays separately:</strong> PPh Final 2.5% of gross price = IDR 1.99B (does not affect buyer).<br>
+            <strong>VAT (PPN):</strong> Secondary market strata unit — <span class="gr">generally exempt</span> (no PPN unless selling from original developer).
+          </div>
+        </div>
+      </div>
+      <div class="dd-row">
+        <div class="dd-q">Q2</div>
+        <div class="dd-content">
+          <div class="dd-title">Rental Rate</div>
+          <div class="dd-body">
+            <strong>Market rent:</strong> <span class="hi">IDR 250,000–299,000/sqm/month</span> (excl. VAT, excl. service charge). One broker data point references IDR 299,000/sqm/month for vacant strata units on mid-floors.<br><br>
+            <strong>Model midpoint used:</strong> IDR 270,000/sqm/month.<br>
+            <strong>Occupancy:</strong> ~90% building-wide — indicates active leasing demand on Jl. Satrio corridor.<br>
+            <strong>Tenant structure:</strong> Owner receives base rent. Owner pays SC + insurance. Tenant pays electricity &amp; utilities separately (standard).
+          </div>
+        </div>
+      </div>
+      <div class="dd-row">
+        <div class="dd-q">Q3</div>
+        <div class="dd-content">
+          <div class="dd-title">Land Title</div>
+          <div class="dd-body">
+            <strong>Unit certificate:</strong> <span class="gr">SHMSRS</span> (Sertifikat Hak Milik atas Satuan Rumah Susun) — strata title.<br>
+            <strong>PT PMA eligibility:</strong> <span class="gr">✓ Confirmed eligible</span>. SHMSRS on HGB underlying land is the standard PT PMA-compatible structure for strata office.<br><br>
+            <strong>Underlying land:</strong> HGB held by PT Ciputra Property. Building operational since April 2013; HGB issuance likely 2009–2011. Estimated remaining term: <span class="orange" style="color:var(--orange);">14–17 years</span> as of 2026.<br><br>
+            <strong>Action required:</strong> Request exact HGB certificate number, issuance date, and expiry date from seller/notary as part of PPJB negotiation. Land rent at HGB renewal: 2–5% of NJOP payable to state.
+          </div>
+        </div>
+      </div>
+      <div class="dd-row">
+        <div class="dd-q">Q4</div>
+        <div class="dd-content">
+          <div class="dd-title">Service Charge — Building Management Confirmed Rates</div>
+          <div class="dd-body">
+            <strong>SC (excl. electricity):</strong> <span class="hi">IDR 31,500 – IDR 40,000/sqm/month</span><br>
+            <strong>Sinking Fund:</strong> <span class="hi">IDR 3,500/sqm/month</span><br><br>
+            <table class="sc-table">
+              <tr><td>Base SC (low estimate)</td><td>IDR 31,500/sqm/mo</td></tr>
+              <tr><td>Base SC (high estimate)</td><td>IDR 40,000/sqm/mo</td></tr>
+              <tr><td>Sinking Fund</td><td>IDR 3,500/sqm/mo</td></tr>
+              <tr class="total"><td>Total owner cost — low (1,500 sqm/yr)</td><td>IDR 630M/yr</td></tr>
+              <tr class="total"><td>Total owner cost — high (1,500 sqm/yr)</td><td>IDR 783M/yr</td></tr>
+            </table>
+            <strong>Electricity:</strong> NOT included in SC. Metered &amp; billed separately to tenant directly.<br>
+            <strong>Model uses:</strong> IDR 35,750/sqm avg (midpoint + sinking fund) for NOI calculation.
+          </div>
+        </div>
+      </div>
+      <div class="dd-row">
+        <div class="dd-q">Q5</div>
+        <div class="dd-content">
+          <div class="dd-title">NJOP</div>
+          <div class="dd-body">
+            <strong>Status:</strong> Not publicly available — must be obtained from seller's annual SPPT PBB letter (issued by Dispenda DKI Jakarta).<br><br>
+            <strong>Indicative estimate for Jl. Satrio / Kuningan corridor:</strong> IDR 30–50M/sqm.<br>
+            Annual PBB = 0.1–0.5% × NJOP. At IDR 40M/sqm × 1,500 sqm = NJOP base IDR 60B → PBB IDR 60M–300M/year.<br><br>
+            <strong>Action:</strong> Include "delivery of most recent SPPT PBB" as a condition precedent in the PPJB.
+          </div>
+        </div>
+      </div>
+      <div class="dd-row">
+        <div class="dd-q">Q6</div>
+        <div class="dd-content">
+          <div class="dd-title">Parking</div>
+          <div class="dd-body">
+            <strong>Complex total:</strong> 1,250 parking spaces across the complex.<br>
+            <strong>Dedicated allocation:</strong> Varies per strata unit — must be explicitly stated in the PPJB/AJB. Jakarta practice: 1 dedicated space per 50–100 sqm owned.<br>
+            <strong>For 1,500 sqm unit:</strong> Expect 15–30 dedicated spaces (negotiate minimum 15 as a floor).<br><br>
+            <span style="color:var(--orange);">⚠ Critical:</span> Dedicated parking spaces must be listed by slot number in the PPJB and AJB — never assumed or bundled informally. Visitor/excess parking billed separately at IDR 5,000–15,000/hour.
+          </div>
+        </div>
+      </div>
+      <div class="dd-row">
+        <div class="dd-q">Q7</div>
+        <div class="dd-content">
+          <div class="dd-title">Year of Construction / Renovation</div>
+          <div class="dd-body">
+            <strong>Year operational:</strong> April 2013 (12 years as of 2025).<br>
+            <strong>Major renovation:</strong> No publicly documented major M&amp;E or façade renovation post-2013.<br><br>
+            Building holds <span class="gr">Greenship Existing Building V.1.1 Platinum</span> certification from GBCI — indicates the building has passed modern sustainability standards review post-construction, which is a positive M&amp;E indicator.<br><br>
+            <span style="color:var(--orange);">⚠</span> At 12 years old, a qualified M&amp;E (mechanical &amp; electrical) systems inspection is recommended as part of due diligence — specifically HVAC, chiller plant, BAS (Building Automation System), and elevator systems.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ OVERTIME / SC OPERATIONAL NOTE ══ -->
+  <div class="section">
+    <div class="section-label">Section 05</div>
+    <h2 class="section-title"><span class="icon-box">⬡</span> Service Charge — Strata Operational Reality</h2>
+
+    <div class="overtime-box">
+      <div class="overtime-header">⚠ Operational Flag — Strata After-Hours AC Policy</div>
+      <div class="overtime-body">
+        <strong>"Lift Nyala, AC Koridor Mati"</strong> — In this building's strata configuration, building lifts remain operational outside standard building hours (typically after 18:00–19:00 weekdays, weekends). However, <strong>corridor air conditioning shuts off at end-of-day</strong>. Only the tenant's own floor unit AC (supplied by the unit's dedicated AC system) continues if the tenant activates it.<br><br>
+        <strong>Overtime AC — Calculated Additional Cost:</strong> For strata owners whose tenants require after-hours operation (common with law firms, financial services, consulting firms), overtime AC for corridor access and building common areas is charged at a calculated rate per request — typically IDR 200,000–500,000 per hour for common area activation, billed by building management. This is NOT included in the standard SC.<br><br>
+        <strong>Investor implication:</strong> When drafting the lease agreement with a tenant, the lease must define (1) who bears overtime AC cost — tenant or owner, and (2) the notification process with building management. Recommend structuring leases with overtime AC passed through to tenants directly, payable to building management. Flag this to the client before lease negotiations commence.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FINANCIAL MODEL ══ -->
+  <div class="section">
+    <div class="section-label">Section 06</div>
+    <h2 class="section-title"><span class="icon-box">⬡</span> Financial Model — 10-Year Hold</h2>
+    <div style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">Reference unit: 1,500 sqm · IDR 53M/sqm · Standard assumption set</div>
+
+    <div class="fin-summary">
+      <div class="fin-cell">
+        <div class="fin-label">Purchase Price</div>
+        <div class="fin-val">IDR 79.5B</div>
+        <div class="fin-sub">53M/sqm × 1,500</div>
+      </div>
+      <div class="fin-cell">
+        <div class="fin-label">Total Investment</div>
+        <div class="fin-val">IDR 85.1B</div>
+        <div class="fin-sub">incl. 7% acquisition</div>
+      </div>
+      <div class="fin-cell accent">
+        <div class="fin-label">Gross Yield</div>
+        <div class="fin-val gold">6.11%</div>
+        <div class="fin-sub">pre-vacancy, annualised</div>
+      </div>
+      <div class="fin-cell accent">
+        <div class="fin-label">Net Yield</div>
+        <div class="fin-val gold">4.42%</div>
+        <div class="fin-sub">post-SC, ins, PBB</div>
+      </div>
+      <div class="fin-cell positive">
+        <div class="fin-label">10-Year NPV</div>
+        <div class="fin-val green">+IDR 7.6B</div>
+        <div class="fin-sub">at 7% discount rate</div>
+      </div>
+    </div>
+
+    <div class="fin-detail">
+      <div class="fin-block">
+        <div class="fin-block-title">Annual Income &amp; Cost Breakdown</div>
+        <div class="fin-line">
+          <span class="lbl">Gross annual rent (270k/sqm/mo)</span>
+          <span class="val">+IDR 4,860M</span>
+        </div>
+        <div class="fin-line">
+          <span class="lbl">Vacancy buffer (5%)</span>
+          <span class="val">−IDR 243M</span>
+        </div>
+        <div class="fin-line">
+          <span class="lbl">Effective rent collected</span>
+          <span class="val">IDR 4,617M</span>
+        </div>
+        <div class="fin-line">
+          <span class="lbl">SC + Sinking Fund (35,750/sqm/mo)</span>
+          <span class="val">−IDR 643M</span>
+        </div>
+        <div class="fin-line">
+          <span class="lbl">Insurance (0.15% of price/yr)</span>
+          <span class="val">−IDR 119M</span>
+        </div>
+        <div class="fin-line">
+          <span class="lbl">PBB (0.12% of price/yr)</span>
+          <span class="val">−IDR 95M</span>
+        </div>
+        <div class="fin-line noi">
+          <span class="lbl">NOI (Year 1)</span>
+          <span class="val">+IDR 3,760M</span>
+        </div>
+      </div>
+      <div class="fin-block">
+        <div class="fin-block-title">NPV Build-Up (10-Year Hold)</div>
+        <div class="fin-line">
+          <span class="lbl">PV factor (g=3%, r=7%, n=10)</span>
+          <span class="val">7.925×</span>
+        </div>
+        <div class="fin-line">
+          <span class="lbl">PV of rental cash flows</span>
+          <span class="val">IDR 29.8B</span>
+        </div>
+        <div class="fin-line">
+          <span class="lbl">Exit value (5%/yr appreciation, 10yr)</span>
+          <span class="val">IDR 129.5B</span>
+        </div>
+        <div class="fin-line">
+          <span class="lbl">Net exit (−4.5% exit costs)</span>
+          <span class="val">IDR 123.7B</span>
+        </div>
+        <div class="fin-line">
+          <span class="lbl">PV of exit proceeds</span>
+          <span class="val">IDR 62.9B</span>
+        </div>
+        <div class="fin-line">
+          <span class="lbl">Total investment (incl. acquisition)</span>
+          <span class="val">−IDR 85.1B</span>
+        </div>
+        <div class="fin-line total">
+          <span class="lbl">NPV</span>
+          <span class="val">+IDR 7.6B ✓</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VERDICT -->
+    <div class="verdict-box">
+      <div style="flex-shrink:0;">
+        <div class="verdict-label">Verdict</div>
+        <div style="font-family:'Syne',sans-serif; font-size:28px; font-weight:800; color:var(--green); line-height:1;">✓</div>
+      </div>
+      <div>
+        <div class="verdict-title">Strong Case — Recommend Shortlisting</div>
+        <div class="verdict-body">Gross yield of 6.11% sits at the top of the Jl. Satrio corridor range (4%–6.5%). Net yield of 4.42% comfortably exceeds the 3% acceptable threshold even after the owner's SC burden. NPV of +IDR 7.6B is positive at a conservative 7% discount rate — one of the best performers in the current shortlist. The column-free 2,000 sqm floor plate is an institutional-grade asset; 90% occupancy confirms active demand on this corridor. The main watchpoints are HGB remaining term (~14–17 years — verify) and the after-hours AC configuration for lease drafting.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FLAGS ══ -->
+  <div class="section">
+    <div class="section-label">Section 07</div>
+    <h2 class="section-title"><span class="icon-box">⬡</span> Risk &amp; Due Diligence Flags</h2>
+    <div class="flags">
+      <div class="flag-box ok">
+        <div class="flag-title">✓ PT PMA Title — Clear</div>
+        <div class="flag-body">SHMSRS certificate confirmed on multiple listings. This is the correct structure for foreign PT PMA strata ownership. No SHM issues identified.</div>
+      </div>
+      <div class="flag-box warn">
+        <div class="flag-title">⚠ HGB Remaining Term — Verify Urgently</div>
+        <div class="flag-body">Underlying HGB held by Ciputra Group. Building operational April 2013; HGB likely issued 2009–2011 for a 30-year term. Estimated remaining: 14–17 years. If term is under 20 years, this will affect resale value and tenant confidence. Obtain HGB certificate and expiry date as a condition of PPJB. Cost of renewal: 2–5% of NJOP payable to state.</div>
+      </div>
+      <div class="flag-box warn">
+        <div class="flag-title">⚠ After-Hours AC — Must Define in Lease</div>
+        <div class="flag-body">Corridor AC shuts off outside standard building hours. Lifts remain on. Overtime AC is calculated and billed additionally by building management. Lease must explicitly define who bears this cost (recommend: tenant pays directly). Failure to address this in the lease creates disputes post-handover.</div>
+      </div>
+      <div class="flag-box warn">
+        <div class="flag-title">⚠ M&amp;E Inspection — Building Age 12 Years</div>
+        <div class="flag-body">At 12 years old without a documented major M&amp;E overhaul, a professional inspection of HVAC, chiller plant, BAS, and lifts is recommended before transaction. Greenship Platinum certification is a positive indicator but does not substitute for a physical due diligence inspection.</div>
+      </div>
+      <div class="flag-box warn">
+        <div class="flag-title">⚠ Dedicated Parking — Confirm in Deed</div>
+        <div class="flag-body">1,250 parking spaces in complex but allocation per strata unit must be verified. Parking must be listed by slot number in PPJB/AJB. Do not accept verbal allocation — non-binding and frequently disputed in strata management disputes.</div>
+      </div>
+      <div class="flag-box info">
+        <div class="flag-title">ℹ NJOP — Obtain SPPT PBB from Seller</div>
+        <div class="flag-body">NJOP not publicly available. Request the most recent annual SPPT PBB letter from seller as a condition precedent. NJOP determines annual PBB cost and HGB renewal land rent calculation — both are material to the investor's 10-year cost model.</div>
+      </div>
+      <div class="flag-box ok">
+        <div class="flag-title">✓ Location — South Jakarta Confirmed</div>
+        <div class="flag-body">Karet Kuningan, Setiabudi, Jakarta Selatan — client brief specifies South Jakarta / Kuningan corridor. This building qualifies. No location mismatch flag needed.</div>
+      </div>
+      <div class="flag-box ok">
+        <div class="flag-title">✓ Condition — Fitted Units Available</div>
+        <div class="flag-body">Market listings confirm fully furnished and renovated strata units are available (e.g. L-shaped 393 sqm unit, full fit-out, SHMSRS). Client requirement for fitted/furnished is met — no bare shell-only risk.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ASSUMPTIONS ══ -->
+  <div class="section">
+    <div class="section-label">Section 08</div>
+    <h2 class="section-title"><span class="icon-box">⬡</span> Financial Model Assumptions</h2>
+    <div class="assumptions">
+      <div>
+        Unit size: 1,500 sqm<br>
+        Sale price: IDR 53,000,000/sqm<br>
+        Total purchase: IDR 79,500,000,000<br>
+        Acquisition add-on: 7.0%<br>
+        Total investment: IDR 85,065,000,000<br>
+        Rental rate: IDR 270,000/sqm/month<br>
+        Vacancy buffer: 5.0%<br>
+      </div>
+      <div>
+        SC + Sinking Fund: IDR 35,750/sqm/month<br>
+        Insurance: 0.15% of price/year<br>
+        PBB: 0.12% of price/year<br>
+        Discount rate: 7.0%<br>
+        Rent escalation: 3.0%/year<br>
+        Capital appreciation: 5.0%/year<br>
+        Holding period: 10 years<br>
+        Exit costs: 4.5% (PPh 2.5% + agent 2%)
+      </div>
+    </div>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    All figures are indicative, sourced from public property portals, broker databases, and building management data. SC rates confirmed from building management (IDR 31,500–40,000/sqm excl. electricity + IDR 3,500 sinking fund). Sale prices sourced from Rumah123.com and ruangkantorku.com secondary market listings (2024–2025). NJOP must be obtained directly from Dispenda DKI Jakarta via seller's SPPT PBB. Verify all data with a registered PPAT and building management before any transaction. Financial projections are for indicative comparison only and are not a guarantee of returns. This document is prepared for internal use by Kunci Realty and is not financial advice.
+  </div>
+
+</div>
+</body>
+</html>
